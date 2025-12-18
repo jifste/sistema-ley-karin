@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Ley Karin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        input,
+        textarea,
+        select {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            border: 2px solid #c3e6cb;
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .instructions li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📋 Generador Ley Karin</h1>
+        <p class="subtitle">Sistema de Generación Automática de Documentos</p>
+        <div class="instructions">
+            <h3>📌 Instrucciones</h3>
+            <ol>
+                <li>Llena todos los campos del formulario</li>
+                <li>Haz clic en "Guardar Datos"</li>
+                <li>Se descargará un archivo <strong>datos_caso.json</strong></li>
+                <li>Guarda ese archivo en la carpeta <strong>ley_karin_final</strong></li>
+                <li>Ejecuta <strong>GENERAR.bat</strong></li>
+            </ol>
+        </div>
+        <form id="caseForm">
+            <div class="section">
+                <div class="section-title">📝 Información General</div>
+                <div class="form-grid">
+                    <div class="form-group"><label>ID Caso</label><input type="text" name="ID_Caso" required></div>
+                    <div class="form-group"><label>Fecha Actual</label><input type="date" name="Fecha_Actual" required>
+                    </div>
+                    <div class="form-group"><label>Ciudad</label><input type="text" name="Ciudad" value="Punta Arenas">
+                    </div>
+                    <div class="form-group"><label>Región</label><input type="text" name="Region" value="Magallanes">
+                    </div>
+                    <div class="form-group"><label>Hora Audiencia</label><input type="time" name="Hora_Audiencia"
+                            value="10:00"></div>
+                    <div class="form-group"><label>Fecha Audiencia</label><input type="date" name="Fecha_Audiencia">
+                    </div>
+                    <div class="form-group"><label>Tipo de Acoso</label>
+                        <select name="Tipo_Acoso">
+                            <option value="">Seleccionar...</option>
+                            <option value="laboral">Laboral</option>
+                            <option value="sexual">Sexual</option>
+                            <option value="violencia en el trabajo">Violencia en el trabajo</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Investigador 1</label><input type="text"
+                            name="Nombre_Investigador_1"></div>
+                    <div class="form-group"><label>Investigador 2</label><input type="text"
+                            name="Nombre_Investigador_2"></div>
+                    <div class="form-group"><label>Investigador 3</label><input type="text"
+                            name="Nombre_Investigador_3"></div>
+                    <div class="form-group"><label>Link Videoconferencia</label><input type="url" name="Link_Meet"
+                            placeholder="https://meet.google.com/..."></div>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title">👤 Datos del Denunciante</div>
+                <div class="form-grid">
+                    <div class="form-group"><label>Nombre Completo</label><input type="text" name="Nombre_Denunciante"
+                            required></div>
+                    <div class="form-group"><label>RUT</label><input type="text" name="RUT_Denunciante" required></div>
+                    <div class="form-group"><label>Nacionalidad</label><input type="text"
+                            name="Nacionalidad_Denunciante"></div>
+                    <div class="form-group"><label>Teléfono</label><input type="text" name="Telefono_Denunciante"></div>
+                    <div class="form-group"><label>Correo Electrónico</label><input type="email"
+                            name="Correo_Denunciante"></div>
+                    <div class="form-group"><label>Domicilio</label><input type="text" name="Domicilio_Denunciante">
+                    </div>
+                    <div class="form-group"><label>Comuna</label><input type="text" name="Comuna_Denunciante"></div>
+                    <div class="form-group"><label>Cargo</label><input type="text" name="Cargo_Denunciante"></div>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title">⚠️ Datos del Denunciado</div>
+                <div class="form-grid">
+                    <div class="form-group"><label>Nombre Completo</label><input type="text" name="Nombre_Denunciado">
+                    </div>
+                    <div class="form-group"><label>RUT</label><input type="text" name="RUT_Denunciado"></div>
+                    <div class="form-group"><label>Cargo</label><input type="text" name="Cargo_Denunciado"></div>
+                    <div class="form-group"><label>Correo Electrónico</label><input type="email"
+                            name="Correo_Denunciado"></div>
+                    <div class="form-group"><label>Nacionalidad</label><input type="text"
+                            name="Nacionalidad_Denunciado"></div>
+                    <div class="form-group"><label>Domicilio</label><input type="text" name="Domicilio_Denunciado">
+                    </div>
+                    <div class="form-group"><label>Comuna</label><input type="text" name="Comuna_Denunciado"></div>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title">🏢 Datos de la Empresa</div>
+                <div class="form-grid">
+                    <div class="form-group"><label>Nombre Empresa</label><input type="text" name="Nombre_Empresa"></div>
+                    <div class="form-group"><label>RUT Empresa</label><input type="text" name="RUT_Empresa"></div>
+                    <div class="form-group"><label>Dirección Empresa</label><input type="text" name="Direccion_Empresa">
+                    </div>
+                    <div class="form-group"><label>Comuna Empresa</label><input type="text" name="Comuna_Empresa"></div>
+                    <div class="form-group"><label>Nombre Representante Legal</label><input type="text"
+                            name="Nombre_Representante"></div>
+                    <div class="form-group"><label>RUT Representante Legal</label><input type="text"
+                            name="RUT_Representante"></div>
+                    <div class="form-group"><label>Correo Electrónico Empresa</label><input type="email"
+                            name="Correo_Empresa"></div>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-title">📄 Descripción de los Hechos</div>
+                <div class="form-group"><label>Relato Detallado</label><textarea name="Descripcion_Hechos"
+                        rows="6"></textarea></div>
+            </div>
+            <div class="btn-container">
+                <button type="button" class="btn-secondary" onclick="limpiarFormulario()">Limpiar</button>
+                <button type="submit" class="btn-primary">💾 Guardar Datos</button>
+            </div>
+        </form>
+        <div class="success-message" id="successMessage">✅ Datos guardados correctamente. Ahora ejecuta
+            <strong>GENERAR.bat</strong>
+        </div>
+    </div>
+    <script>
+        const form = document.getElementById('caseForm');
+        const successMessage = document.getElementById('successMessage');
+        document.querySelector('input[name="Fecha_Actual"]').valueAsDate = new Date();
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const datos = {};
+            for (let [key, value] of formData.entries()) { datos[key] = value; }
+            const jsonString = JSON.stringify(datos, null, 2);
+            const blob = new Blob([jsonString], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'datos_caso.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            successMessage.style.display = 'block';
+            setTimeout(() => { successMessage.style.display = 'none'; }, 5000);
+        });
+        function limpiarFormulario() {
+            form.reset();
+            document.querySelector('input[name="Fecha_Actual"]').valueAsDate = new Date();
+            successMessage.style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>
